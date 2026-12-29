@@ -78,26 +78,34 @@ impl Chrome {
         self.note = result.unwrap_or_else(|e| e);
         self.busy = false;
     }
-    pub fn sidebar(&self, header: El, nav: El, t: Theme) -> El {
+    pub fn sidebar<S: 'static>(&self, cx: &Cx<S>, header: El, nav: El, t: Theme) -> El {
+        let focused = self.activity == WindowActivity::Focused;
         col()
             .w_full()
             .h_full()
-            .px(12.)
-            .pb(16.)
-            .gap(12.)
-            .child(window_titlebar_drag_area(32., el()))
-            .child(header)
-            .child(divider(t))
-            .child(nav)
-            .child(spacer())
-            .child_opt(self.mock.then(|| {
-                row()
-                    .px(10.)
-                    .center_y()
-                    .gap(7.)
-                    .child(ic(&icons::SPARKLES, 14., t.text2))
-                    .child(label("Preview · Sample data", theme::SMALL, t.text2))
-            }))
+            .child(window_controls_bar(cx, focused, t))
+            .child(
+                col()
+                    .w_full()
+                    .grow(1.)
+                    .shrink()
+                    .min_h(0.)
+                    .px(12.)
+                    .pb(16.)
+                    .gap(12.)
+                    .child(header)
+                    .child(divider(t))
+                    .child(nav)
+                    .child(spacer())
+                    .child_opt(self.mock.then(|| {
+                        row()
+                            .px(10.)
+                            .center_y()
+                            .gap(7.)
+                            .child(ic(&icons::SPARKLES, 14., t.text2))
+                            .child(label("Preview · Sample data", theme::SMALL, t.text2))
+                    })),
+            )
     }
     pub fn notice_el(&self, t: Theme) -> Option<El> {
         (!self.note.is_empty()).then(|| {

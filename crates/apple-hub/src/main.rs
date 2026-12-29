@@ -7,7 +7,7 @@ use cupertino_account::{
     ui::*,
 };
 use cupertino_kit::*;
-use rune::{App, AppHandle, AppSpec, Color, Cx, El, Icon, Titlebar, col, el, row};
+use rune::{App, AppHandle, AppSpec, Color, Cx, El, Icon, col, el, row};
 
 const APPLE_LOGO: Icon = Icon {
     name: "apple",
@@ -52,7 +52,7 @@ fn main() {
     })
     .cupertino_low_power()
     .transparent(true)
-    .titlebar(Titlebar::new(36.).controls(true))
+    .titlebar(full_size_titlebar(36.))
     .on_visibility(|s, v, _| s.chrome.visible(v))
     .on_focus(|s, f, _| {
         let refresh = f
@@ -313,6 +313,7 @@ fn view(s: &Hub, cx: &mut Cx<Hub>) -> El {
         );
     }
     let side = s.chrome.sidebar(
+        cx,
         header(s, t).key("profile").on_press(|s: &mut Hub| {
             s.page = Page::Account;
             if !s.account.signed_in {
@@ -356,7 +357,7 @@ fn view(s: &Hub, cx: &mut Cx<Hub>) -> El {
             t,
         ))
     }
-    root
+    full_size_window(cx, root, t)
 }
 fn tile(s: &Hub, service: Service, t: Theme) -> El {
     let a = s.eco.apps.get(&service).cloned().unwrap_or_default();

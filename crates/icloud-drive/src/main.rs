@@ -7,7 +7,7 @@ use cupertino_account::{
 };
 use cupertino_kit::*;
 use model::{Job, Snapshot};
-use rune::{App, AppHandle, AppSpec, Cx, El, TextEdit, Titlebar, Tx, col};
+use rune::{App, AppHandle, AppSpec, Cx, El, TextEdit, Tx, col};
 #[derive(Clone, Copy, PartialEq)]
 enum Page {
     Overview,
@@ -51,7 +51,7 @@ fn main() {
     })
     .cupertino_low_power()
     .transparent(true)
-    .titlebar(Titlebar::new(36.).controls(true))
+    .titlebar(full_size_titlebar(36.))
     .on_visibility(|s, v, _| s.chrome.visible(v))
     .on_focus(|s, f, _| {
         let refresh = f
@@ -254,7 +254,7 @@ fn view(s: &Drive, cx: &mut Cx<Drive>) -> El {
                 t.text2,
             )),
     );
-    let side = s.chrome.sidebar(header, nav, t);
+    let side = s.chrome.sidebar(cx, header, nav, t);
     let (title, content) = match s.page {
         Page::Overview => ("Overview", overview(s, t)),
         Page::Mount => ("Mount & Startup", mount(s, t)),
@@ -299,7 +299,7 @@ fn view(s: &Drive, cx: &mut Cx<Drive>) -> El {
             t,
         ))
     }
-    root
+    full_size_window(cx, root, t)
 }
 fn command(title: &str, name: &'static str, t: Theme) -> El {
     secondary_btn(name, None, title, t).on_press(move |s: &mut Drive| s.start(Job::command(name)))

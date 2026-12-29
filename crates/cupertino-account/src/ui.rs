@@ -51,6 +51,7 @@ impl Chrome {
         }
     }
     pub fn theme<S: 'static>(&self, cx: &mut Cx<S>) -> (Theme, ShellMetrics) {
+        let zoom = cx.apply_system_scale();
         let (w, h) = cx.window_size();
         let mut m = ShellMetrics::compute(w, h);
         m.sidebar_w = if w >= 990. { 268. } else { 230. };
@@ -61,7 +62,7 @@ impl Chrome {
             && !cx.system_reduced_transparency()
             && self.glass.plugin_alive();
         if live {
-            self.glass.sync_sidebar(w, h, m.sidebar_w, !dark)
+            self.glass.sync_sidebar_zoomed(w, h, m.sidebar_w, zoom, !dark)
         } else {
             self.glass.clear()
         }

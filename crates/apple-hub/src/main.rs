@@ -9,6 +9,12 @@ use cupertino_account::{
 use cupertino_kit::*;
 use rune::{App, AppHandle, AppSpec, Color, Cx, El, Icon, Titlebar, col, el, row};
 
+const APPLE_LOGO: Icon = Icon {
+    name: "apple",
+    view: 24.0,
+    body: r#"<path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" fill="currentColor"/>"#,
+};
+
 #[derive(Clone, Copy, PartialEq)]
 enum Page {
     Home,
@@ -285,10 +291,16 @@ fn header(s: &Hub, t: Theme) -> El {
 }
 fn view(s: &Hub, cx: &mut Cx<Hub>) -> El {
     let (t, m) = s.chrome.theme(cx);
-    let mut nav = col()
-        .w_full()
-        .gap(4.)
-        .child(nav_section_header("APPLE ECOSYSTEM", t));
+    let mut nav = col().w_full().gap(4.).child(
+        row()
+            .px(10.)
+            .pt(2.)
+            .pb(4.)
+            .center_y()
+            .gap(6.)
+            .child(ic(&APPLE_LOGO, 13., t.text2))
+            .child(label("APPLE ECOSYSTEM", theme::SMALL, t.text2)),
+    );
     for (page, title, icon) in [
         (Page::Home, "Ecosystem", &icons::APPS),
         (Page::Account, "Apple Account", &icons::USER_CIRCLE),
@@ -417,7 +429,13 @@ fn dashboard(s: &Hub, m: ShellMetrics, t: Theme) -> El {
         col()
             .w_full()
             .gap(5.)
-            .child(label("Apple Ecosystem", theme::HERO_TITLE, t.text))
+            .child(
+                row()
+                    .center_y()
+                    .gap(10.)
+                    .child(ic(&APPLE_LOGO, 26., t.text))
+                    .child(label("Apple Ecosystem", theme::HERO_TITLE, t.text)),
+            )
             .child(label_wrap(
                 "One account for Passwords, Messages, Music, and iCloud Drive",
                 theme::BODY,

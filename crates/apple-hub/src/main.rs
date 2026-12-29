@@ -293,7 +293,7 @@ fn view(s: &Hub, cx: &mut Cx<Hub>) -> El {
         (Page::Home, "Ecosystem", &icons::APPS),
         (Page::Account, "Apple Account", &icons::USER_CIRCLE),
         (Page::Services, "Services", &icons::SETTINGS),
-        (Page::Appearance, "Appearance & Power", &icons::SUN),
+        (Page::Appearance, "Appearance", &icons::SUN),
     ] {
         nav = nav.child(
             nav_row(title, icon, title, None, page == s.page, t)
@@ -633,7 +633,7 @@ fn appearance(s: &Hub, t: Theme) -> El {
         )
     }
     let power =
-        switch_control("power", prefs.low_power, "Low Power Mode", t).on_press(|s: &mut Hub| {
+        switch_control("power", prefs.low_power, "Reduce Motion", t).on_press(|s: &mut Hub| {
             s.chrome.prefs.low_power = !s.chrome.prefs.low_power;
             s.save()
         });
@@ -649,7 +649,7 @@ fn appearance(s: &Hub, t: Theme) -> El {
     });
     stack()
         .child(page_header(
-            "Appearance & Power",
+            "Appearance",
             Some("Shared by Apple Hub and iCloud Drive"),
             None,
             t,
@@ -667,7 +667,7 @@ fn appearance(s: &Hub, t: Theme) -> El {
                 .w_full()
                 .child(two_line_row(
                     None,
-                    "Low Power Mode",
+                    "Reduce Motion",
                     "Limit decorative motion while using the app.",
                     Some(power),
                     t,
@@ -742,7 +742,7 @@ mod window_tests {
         assert!(!rt.animating());
         for (title, page) in [
             ("Services", Page::Services),
-            ("Appearance & Power", Page::Appearance),
+            ("Appearance", Page::Appearance),
             ("Apple Account", Page::Account),
         ] {
             rt.click(title);

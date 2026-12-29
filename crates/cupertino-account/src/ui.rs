@@ -89,32 +89,14 @@ impl Chrome {
             .child(divider(t))
             .child(nav)
             .child(spacer())
-            .child(
+            .child_opt(self.mock.then(|| {
                 row()
                     .px(10.)
                     .center_y()
                     .gap(7.)
-                    .child(ic(
-                        if self.mock {
-                            &icons::SPARKLES
-                        } else {
-                            &icons::BOLT
-                        },
-                        14.,
-                        t.text2,
-                    ))
-                    .child(label(
-                        if self.mock {
-                            "Preview · Sample data"
-                        } else if self.prefs.low_power {
-                            "Low Power Mode"
-                        } else {
-                            "Apple Ecosystem"
-                        },
-                        theme::SMALL,
-                        t.text2,
-                    )),
-            )
+                    .child(ic(&icons::SPARKLES, 14., t.text2))
+                    .child(label("Preview · Sample data", theme::SMALL, t.text2))
+            }))
     }
     pub fn notice_el(&self, t: Theme) -> Option<El> {
         (!self.note.is_empty()).then(|| {

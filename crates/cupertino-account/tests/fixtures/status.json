@@ -1,0 +1,11 @@
+{
+  "apple_id": "sam@example.com", "mount_path": "/sandbox/Drive",
+  "mounted": true, "auth_state": "authenticated", "sync_state": "idle",
+  "last_sync_ts": 1751920203.25, "pending_uploads": 0, "last_error": null,
+  "battery_saver": true, "autostart_enabled": true,
+  "selective_exclusions": ["/One", "/Two", "/Three"],
+  "offline_pins": ["/Photos", "/Work"],
+  "cache_bytes": 234567891, "storage_used_bytes": 42800000000,
+  "storage_total_bytes": 200000000000, "conflicts": ["/Budget.local-conflict-123"],
+  "future_extension": true
+}

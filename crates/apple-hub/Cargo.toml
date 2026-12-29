@@ -1,0 +1,9 @@
+[package]
+name = "apple-hub"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+cupertino-kit.workspace = true
+rune.workspace = true
+cupertino-account.workspace = true

@@ -1,0 +1,15 @@
+[Unit]
+Description=Apple Account coordinator
+After=dbus.service
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/apple-accountd
+Restart=on-failure
+RestartSec=4
+UMask=0077
+LimitCORE=0
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

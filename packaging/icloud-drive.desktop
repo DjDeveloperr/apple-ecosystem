@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=iCloud Drive
+Comment=Manage iCloud Drive sync, storage and mounting
+Exec=icloud-drive
+Icon=folder-cloud
+Terminal=false
+Categories=Settings;
+StartupWMClass=icloud-drive

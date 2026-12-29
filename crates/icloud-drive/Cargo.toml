@@ -1,0 +1,10 @@
+[package]
+name = "icloud-drive"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+cupertino-kit.workspace = true
+rune.workspace = true
+tokio = {version="1",features=["time"]}
+cupertino-account.workspace = true
